@@ -1,42 +1,68 @@
 import { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+
 import HeroSection from './components/HeroSection';
 import MusicPlayer from './components/MusicToggle'; 
 import FloatingNavbar from './components/FloatingNavbar';
 import IntroSequence from './components/IntroSequence';
 import StarBackground from './components/StarBackground'; 
 import CustomCursor from './components/CustomCursor';
+
 import ProjectsModal from './components/ProjectsModal';
 import AboutModal from './components/AboutModal';
 import ContactModal from './components/ContactModal';
 
 function App() {
   const [isIntroDone, setIsIntroDone] = useState(false);
-  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [language, setLanguage] = useState('ID');
 
   return (
-    <div className={`min-h-screen bg-[#0a0a0a] text-white font-sans overflow-hidden relative selection:bg-[#00f2fe] selection:text-black ${isIntroDone ? 'md:cursor-none' : 'cursor-auto'}`}>
+    // Gunakan overflow-hidden agar layar terkunci dan tidak bisa di-scroll
+    <div className={`min-h-screen w-full bg-[#0a0a0a] text-white font-sans overflow-hidden relative selection:bg-[#00f2fe] selection:text-black ${isIntroDone ? 'md:cursor-none' : 'cursor-auto'}`}>
       
+      {/* Background diam */}
       <StarBackground />
       <CustomCursor isActive={isIntroDone} />  
 
       {!isIntroDone ? (
         <IntroSequence onComplete={() => setIsIntroDone(true)} />
       ) : (
-        <div className="relative w-full h-full flex flex-col items-center justify-center min-h-screen pt-20 pb-10 z-10">
+        <div className="relative w-full h-screen flex flex-col items-center justify-center z-10">
+          
+          {/* Navigasi tetap di atas */}
           <FloatingNavbar 
-            onOpenProjects={() => setIsProjectsOpen(true)} 
-            onOpenAbout={() => setIsAboutOpen(true)}
-            onOpenContact={() => setIsContactOpen(true)}
+            activeSection={activeSection}
+            setActiveSection={setActiveSection}
+            language={language}
+            setLanguage={setLanguage}
           />
+          
           <MusicPlayer />
-          <HeroSection onOpenProjects={() => setIsProjectsOpen(true)} />
 
-          {/* Modal Galeri Proyek, About, & Contact */}
-          <ProjectsModal isOpen={isProjectsOpen} onClose={() => setIsProjectsOpen(false)} />
-          <AboutModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
-          <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+          {/* Area Konten Utama - Menggunakan AnimatePresence untuk efek Fade */}
+          <div className="relative w-full h-full flex items-center justify-center">
+            <AnimatePresence mode="wait">
+              
+              {activeSection === 'home' && (
+                <HeroSection key="home" setActiveSection={setActiveSection} language={language} />
+              )}
+              
+              {activeSection === 'projects' && (
+                <ProjectsModal key="projects" language={language} />
+              )}
+              
+              {activeSection === 'about' && (
+                <AboutModal key="about" language={language} />
+              )}
+              
+              {activeSection === 'contact' && (
+                <ContactModal key="contact" language={language} />
+              )}
+
+            </AnimatePresence>
+          </div>
+
         </div>
       )}
       
