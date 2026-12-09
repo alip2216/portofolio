@@ -63,9 +63,9 @@ export default function HeroSection({ setActiveSection, language }) {
         variants={itemVariants}
         className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6"
       >
-        <a href="https://github.com/alip2216" target="_blank" rel="noopener noreferrer">
-          <CyberButton text="EXPLORE GITHUB" variant="primary" />
-        </a>
+        <div onClick={() => setActiveSection('projects')} className="cursor-pointer">
+          <CyberButton text="EXPLORE MY PROJECT" variant="primary" />
+        </div>
         
         {/* Tombol ini sekarang memicu transisi ke halaman About */}
         <div onClick={() => setActiveSection('about')} className="cursor-pointer">
