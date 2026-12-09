@@ -10,6 +10,7 @@ import CustomCursor from './components/CustomCursor';
 
 import ProjectsModal from './components/ProjectsModal';
 import AboutModal from './components/AboutModal';
+import CertificatesModal from './components/CertificatesModal';
 import ContactModal from './components/ContactModal';
 
 function App() {
@@ -54,6 +55,10 @@ function App() {
               
               {activeSection === 'about' && (
                 <AboutModal key="about" language={language} />
+              )}
+              
+              {activeSection === 'certificates' && (
+                <CertificatesModal key="certificates" language={language} />
               )}
               
               {activeSection === 'contact' && (
